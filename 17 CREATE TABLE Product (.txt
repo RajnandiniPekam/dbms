@@ -1,0 +1,68 @@
+CREATE TABLE Product (
+    prod_id NUMBER PRIMARY KEY,
+    prod_name VARCHAR2(50),
+    quantity NUMBER,
+    price NUMBER,
+    status VARCHAR2(20)
+);
+
+
+
+
+INSERT INTO Product VALUES (1, 'Pen', 5, 10, NULL);
+INSERT INTO Product VALUES (2, 'Book', 20, 200, NULL);
+INSERT INTO Product VALUES (3, 'Pencil', 0, 5, NULL);
+INSERT INTO Product VALUES (4, 'Notebook', 10, 100, NULL);
+INSERT INTO Product VALUES (5, 'Eraser', 2, 3, NULL);
+
+COMMIT;
+
+
+
+
+
+DECLARE
+    CURSOR prod_cur IS
+        SELECT prod_id, quantity
+        FROM Product;
+
+    v_id Product.prod_id%TYPE;
+    v_qty Product.quantity%TYPE;
+
+BEGIN
+    OPEN prod_cur;
+
+    LOOP
+        FETCH prod_cur INTO v_id, v_qty;
+        EXIT WHEN prod_cur%NOTFOUND;
+
+        IF v_qty > 10 THEN
+            UPDATE Product
+            SET status = 'In Stock'
+            WHERE prod_id = v_id;
+
+        ELSIF v_qty BETWEEN 1 AND 10 THEN
+            UPDATE Product
+            SET status = 'Limited Stock'
+            WHERE prod_id = v_id;
+
+        ELSE
+            UPDATE Product
+            SET status = 'Out of Stock'
+            WHERE prod_id = v_id;
+        END IF;
+
+    END LOOP;
+
+    CLOSE prod_cur;
+
+    DBMS_OUTPUT.PUT_LINE('Status Updated Successfully');
+END;
+/
+
+
+
+
+
+
+SELECT * FROM Product;

@@ -1,0 +1,93 @@
+CREATE DATABASE BookingDB;
+
+USE BookingDB;
+
+
+
+
+CREATE TABLE Booking (
+    booking_id INT PRIMARY KEY,
+    booking_name VARCHAR(50),
+    amount INT
+);
+
+CREATE TABLE Payment (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    booking_id INT,
+    amount INT
+);
+
+
+
+
+DELIMITER //
+
+CREATE TRIGGER after_booking_insert
+AFTER INSERT ON Booking
+FOR EACH ROW
+BEGIN
+    INSERT INTO Payment (booking_id, amount)
+    VALUES (NEW.booking_id, NEW.amount);
+END //
+
+DELIMITER ;
+
+
+
+
+INSERT INTO Booking VALUES (1, 'Amit', 5000);
+
+
+
+SELECT * FROM Payment;
+
+
+
+
+DELIMITER //
+
+CREATE TRIGGER after_booking_update
+AFTER UPDATE ON Booking
+FOR EACH ROW
+BEGIN
+    UPDATE Payment
+    SET amount = NEW.amount
+    WHERE booking_id = NEW.booking_id;
+END //
+
+DELIMITER ;
+
+
+
+UPDATE Booking SET amount = 7000 WHERE booking_id = 1;
+
+
+
+
+
+SELECT * FROM Payment;
+
+
+
+
+DELIMITER //
+
+CREATE TRIGGER after_booking_delete
+AFTER DELETE ON Booking
+FOR EACH ROW
+BEGIN
+    DELETE FROM Payment
+    WHERE booking_id = OLD.booking_id;
+END //
+
+DELIMITER ;
+
+
+
+
+DELETE FROM Booking WHERE booking_id = 1;
+
+
+
+
+SELECT * FROM Payment;

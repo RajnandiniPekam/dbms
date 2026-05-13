@@ -1,0 +1,93 @@
+CREATE DATABASE EmployeeDB;
+
+USE EmployeeDB;
+
+CREATE TABLE Employee (
+    employee_name VARCHAR(50),
+    street VARCHAR(50),
+    city VARCHAR(50)
+);
+
+
+CREATE TABLE Works (
+    employee_name VARCHAR(50),
+    company_name VARCHAR(50),
+    salary INT
+);
+
+
+CREATE TABLE Company (
+    company_name VARCHAR(50),
+    city VARCHAR(50)
+);
+
+
+INSERT INTO Employee VALUES
+('Amit', 'MG Road', 'Pune'),
+('Riya', 'FC Road', 'Mumbai'),
+('Karan', 'JM Road', 'Pune'),
+('Sneha', 'Station Road', 'Delhi');
+
+
+INSERT INTO Works VALUES
+('Amit', 'FBC', 15000),
+('Riya', 'small bank corporation', 8000),
+('Karan', 'ABC', 20000),
+('Sneha', 'FBC', 12000);
+
+
+INSERT INTO Company VALUES
+('FBC', 'Pune'),
+('ABC', 'Delhi'),
+('small bank corporation', 'Mumbai'),
+('Alpha', 'Pune');
+
+SELECT employee_name
+FROM Works
+WHERE company_name = 'FBC';
+
+
+SELECT E.employee_name, E.street, E.city
+FROM Employee E, Works W
+WHERE E.employee_name = W.employee_name
+AND W.company_name = 'FBC'
+AND W.salary > 10000;
+
+
+SELECT employee_name
+FROM Works
+WHERE salary > ALL (
+    SELECT salary
+    FROM Works
+    WHERE company_name = 'small bank corporation'
+);
+
+
+SELECT company_name
+FROM Works
+GROUP BY company_name
+HAVING SUM(salary) <= ALL (
+    SELECT SUM(salary)
+    FROM Works
+    GROUP BY company_name
+);
+
+
+UPDATE Company
+SET company_name = 'NewCompany'
+WHERE city = 'Pune';
+
+
+SELECT company_name
+FROM Company
+WHERE company_name LIKE 'a%';
+
+
+SELECT company_name
+FROM Company
+WHERE company_name LIKE '%a';
+
+
+SELECT company_name
+FROM Company
+WHERE company_name LIKE '%ph%';

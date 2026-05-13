@@ -1,0 +1,101 @@
+CREATE DATABASE Duty_DB;
+
+
+
+USE Duty_DB;
+
+
+
+CREATE TABLE Employee (
+    emp_no INT PRIMARY KEY,
+    name VARCHAR(50),
+    skill VARCHAR(50),
+    pay_rate INT
+);
+
+CREATE TABLE Position (
+    posting_no INT PRIMARY KEY,
+    skill VARCHAR(50)
+);
+
+CREATE TABLE Duty_allocation (
+    posting_no INT,
+    emp_no INT,
+    day DATE,
+    shift VARCHAR(10)
+);
+
+
+
+
+
+INSERT INTO Employee VALUES
+(1001, 'Amit', 'Waiter', 12000),
+(1002, 'Riya', 'Chef', 15000),
+(1003, 'XYZ', 'Waiter', 18000),
+(1004, 'Neha', 'Cleaner', 9000),
+(1005, 'Karan', 'Waiter', 11000);
+
+INSERT INTO Position VALUES
+(321, 'Chef'),
+(322, 'Waiter'),
+(323, 'Manager');
+
+INSERT INTO Duty_allocation VALUES
+(321, 1002, '1987-06-10', 'Day'),
+(321, 1003, '1987-06-15', 'Night'),
+(322, 1001, '1987-05-10', 'Day'),
+(323, 1004, '1987-06-12', 'Night');
+
+
+
+
+SELECT * FROM Duty_allocation;
+
+
+
+
+
+SELECT *
+FROM Duty_allocation
+WHERE emp_no = 1003
+AND MONTH(day) = 6
+AND YEAR(day) = 1987;
+
+
+
+
+SELECT DISTINCT E.name, E.pay_rate
+FROM Employee E
+JOIN Duty_allocation D
+ON E.emp_no = D.emp_no;
+
+
+
+
+SELECT emp_no
+FROM Employee
+WHERE emp_no IN (
+    SELECT emp_no
+    FROM Duty_allocation
+    WHERE posting_no = 321
+)
+AND skill <> 'Waiter';
+
+
+
+
+SELECT emp_no, name
+FROM Employee
+WHERE emp_no NOT IN (
+    SELECT emp_no
+    FROM Duty_allocation
+);
+
+
+
+
+SELECT shift,
+       COUNT(DISTINCT emp_no) AS employee_count
+FROM Duty_allocation
+GROUP BY shift;

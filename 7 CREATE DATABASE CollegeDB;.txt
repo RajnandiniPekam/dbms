@@ -1,0 +1,58 @@
+CREATE DATABASE CollegeDB;
+
+
+USE CollegeDB;
+
+
+
+CREATE TABLE Students (
+    roll_no INT PRIMARY KEY,
+    name VARCHAR(50),
+    marks INT,
+    grade VARCHAR(5)
+);
+
+
+
+
+INSERT INTO Students VALUES (1,'Amit',95,NULL);
+INSERT INTO Students VALUES (2,'Riya',88,NULL);
+INSERT INTO Students VALUES (3,'Karan',72,NULL);
+INSERT INTO Students VALUES (4,'Neha',65,NULL);
+INSERT INTO Students VALUES (5,'Rahul',54,NULL);
+INSERT INTO Students VALUES (6,'Sneha',45,NULL);
+INSERT INTO Students VALUES (7,'Om',81,NULL);
+INSERT INTO Students VALUES (8,'Pooja',77,NULL);
+INSERT INTO Students VALUES (9,'Aarav',60,NULL);
+INSERT INTO Students VALUES (10,'Isha',92,NULL);
+
+
+
+
+DELIMITER //
+
+CREATE PROCEDURE CalcGrade()
+BEGIN
+
+    UPDATE Students
+    SET grade =
+        CASE
+            WHEN marks >= 90 THEN 'A+'
+            WHEN marks >= 80 THEN 'A'
+            WHEN marks >= 70 THEN 'B'
+            WHEN marks >= 60 THEN 'C'
+            WHEN marks >= 50 THEN 'D'
+            ELSE 'F'
+        END;
+
+END //
+
+DELIMITER ;
+
+
+
+CALL CalcGrade();
+
+
+
+SELECT * FROM Students;

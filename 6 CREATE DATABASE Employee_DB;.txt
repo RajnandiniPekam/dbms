@@ -1,0 +1,82 @@
+CREATE DATABASE EmployeeDB;
+
+
+
+USE EmployeeDB;
+
+
+
+CREATE TABLE EMP (
+    EMPNO INT PRIMARY KEY,
+    ENAME VARCHAR(50),
+    JOB VARCHAR(50),
+    MGR INT,
+    HIREDATE DATE,
+    SAL DECIMAL(10,2),
+    COMM DECIMAL(10,2),
+    DEPTNO INT
+);
+
+
+
+
+INSERT INTO EMP VALUES
+(101, 'Amit', 'Manager', 1, '2023-01-10', 15000, 2000, 10),
+(102, 'Riya', 'Clerk', 1, '2023-02-15', 8000, 1000, 20),
+(103, 'Karan', 'Analyst', 2, '2023-03-20', 12000, 1500, 30);
+
+
+SELECT * FROM EMP;
+
+
+
+DELIMITER //
+
+CREATE PROCEDURE UpdateSalary(IN empid INT)
+BEGIN
+    UPDATE EMP
+    SET SAL =
+        CASE
+            WHEN SAL > 10000 THEN SAL + (SAL * 0.06)
+            ELSE SAL + (SAL * 0.05)
+        END
+    WHERE EMPNO = empid;
+END //
+
+DELIMITER ;
+
+
+
+CALL UpdateSalary(101);
+
+
+
+SELECT * FROM EMP;
+
+
+
+DELIMITER //
+
+CREATE FUNCTION ModifySalary(salary DECIMAL(10,2))
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+BEGIN
+    DECLARE new_salary DECIMAL(10,2);
+
+    IF salary > 10000 THEN
+        SET new_salary = salary + (salary * 0.06);
+    ELSE
+        SET new_salary = salary + (salary * 0.05);
+    END IF;
+
+    RETURN new_salary;
+END //
+
+DELIMITER ;
+
+
+
+
+SELECT EMPNO, ENAME, SAL,
+       ModifySalary(SAL) AS NEW_SALARY
+FROM EMP;

@@ -1,0 +1,96 @@
+CREATE DATABASE BankDB;
+
+USE BankDB;
+
+
+
+CREATE TABLE Borrower (
+    cust_name VARCHAR(50),
+    loan_num INT,
+    branch_name VARCHAR(50)
+);
+
+CREATE TABLE Depositor (
+    cust_name VARCHAR(50),
+    acc_num INT
+);
+
+CREATE TABLE Branch (
+    branch_name VARCHAR(50),
+    branch_city VARCHAR(50),
+    assets INT
+);
+
+
+
+INSERT INTO Borrower VALUES
+('Amit', 101, 'Pune'),
+('Riya', 102, 'Mumbai'),
+('Karan', 103, 'Pune');
+
+INSERT INTO Depositor VALUES
+('Amit', 201),
+('Neha', 202),
+('Riya', 203);
+
+INSERT INTO Branch VALUES
+('PuneMain', 'Pune', 50000),
+('MumbaiCentral', 'Mumbai', 80000),
+('DelhiBranch', 'Delhi', 30000);
+
+
+
+SELECT cust_name
+FROM Depositor
+WHERE cust_name IN (
+    SELECT cust_name
+    FROM Borrower
+);
+
+
+
+SELECT cust_name
+FROM Borrower
+WHERE cust_name NOT IN (
+    SELECT cust_name
+    FROM Depositor
+);
+
+
+
+SELECT branch_name
+FROM Branch
+WHERE assets < ALL (
+    SELECT assets
+    FROM Branch
+    WHERE branch_city = 'Pune'
+);
+
+
+
+SELECT DISTINCT branch_name
+FROM Branch;
+
+
+
+SELECT * FROM Depositor
+WHERE cust_name IN ('Amit', 'Neha');
+
+
+
+SELECT branch_name
+FROM Branch
+WHERE assets > SOME (
+    SELECT assets
+    FROM Branch
+    WHERE branch_city = 'Pune'
+);
+
+
+
+SELECT branch_name
+FROM Branch
+WHERE assets >= ALL (
+    SELECT assets
+    FROM Branch
+);

@@ -1,0 +1,28 @@
+CREATE DATABASE StoreDB;
+
+USE StoreDB;
+
+
+
+
+CREATE TABLE Product (
+    prod_id INT PRIMARY KEY,
+    prod_name VARCHAR(50),
+    quantity INT,
+    price INT,
+    status VARCHAR(20)
+);
+
+
+
+INSERT INTO Product VALUES (1, 'Pen', 5, 10, 'Available');
+INSERT INTO Product VALUES (2, 'Book', 20, 200, 'Available');
+INSERT INTO Product VALUES (3, 'Pencil', 3, 5, 'Low Stock');
+INSERT INTO Product VALUES (4, 'Notebook', 50, 100, 'Available');
+INSERT INTO Product VALUES (5, 'Eraser', 2, 3, 'Low Stock');
+
+
+
+SELECT * 
+FROM Product
+WHERE quantity < 10;

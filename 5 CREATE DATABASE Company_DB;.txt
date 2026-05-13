@@ -1,0 +1,92 @@
+CREATE DATABASE CompanyDB;
+
+
+
+USE CompanyDB;
+
+
+
+
+
+
+CREATE TABLE Employee (
+    emp_no INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    skill VARCHAR(50),
+    pay_rate INT
+);
+
+
+
+
+CREATE TABLE Position (
+    posting_no INT PRIMARY KEY,
+    skill VARCHAR(50)
+);
+
+
+
+CREATE TABLE Duty_allocation (
+    posting_no INT,
+    emp_no INT,
+    day VARCHAR(20),
+    shift VARCHAR(10)
+);
+
+
+
+INSERT INTO Employee(name, skill, pay_rate) VALUES
+('Amit', 'Java', 15000),
+('Riya', 'Python', 12000),
+('Karan', 'SQL', 10000);
+
+
+
+CREATE INDEX idx_empno
+ON Employee(emp_no);
+
+
+
+ALTER TABLE Employee
+ADD age INT;
+
+
+
+CREATE VIEW Employee_View AS
+SELECT emp_no, pay_rate
+FROM Employee;
+
+
+
+INSERT INTO Employee(name, skill, pay_rate)
+VALUES ('Sneha', 'C++', 18000);
+
+
+
+SELECT * FROM Employee;
+
+
+
+SELECT * FROM Employee_View;
+
+
+
+SHOW INDEX FROM Employee;
+
+
+
+TRUNCATE TABLE Duty_allocation;
+
+
+
+DROP TABLE Position;
+
+
+
+SHOW TABLES;
+
+
+
+
+
+

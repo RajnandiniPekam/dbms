@@ -1,0 +1,86 @@
+CREATE DATABASE EmpDB;
+
+USE EmpDB;
+
+
+
+CREATE TABLE Employee (
+    emp_no INT PRIMARY KEY,
+    name VARCHAR(50),
+    skill VARCHAR(50),
+    pay_rate INT
+);
+
+CREATE TABLE Position (
+    posting_no INT PRIMARY KEY,
+    skill VARCHAR(50)
+);
+
+CREATE TABLE Duty_allocation (
+    posting_no INT,
+    emp_no INT,
+    day DATE,
+    shift VARCHAR(10)
+);
+
+
+
+INSERT INTO Employee VALUES
+(123459, 'Amit', 'Java', 12000),
+(123460, 'Riya', 'Python', 18000),
+(123461, 'XYZ', 'SQL', 15000),
+(123462, 'Neha', 'Java', 9000);
+
+INSERT INTO Position VALUES
+(101, 'Java'),
+(102, 'Python'),
+(103, 'SQL'),
+(104, 'Java');
+
+INSERT INTO Duty_allocation VALUES
+(101, 123461, '1986-04-10', 'Day'),
+(102, 123460, '1986-04-15', 'Night'),
+(103, 123462, '1986-05-10', 'Day'),
+(104, 123461, '1986-04-20', 'Night');
+
+
+
+SELECT * FROM Duty_allocation;
+
+
+
+
+SELECT *
+FROM Duty_allocation
+WHERE emp_no = 123461
+AND MONTH(day) = 4
+AND YEAR(day) = 1986;
+
+
+
+SELECT name, pay_rate
+FROM Employee
+WHERE emp_no < 123460
+AND pay_rate > ANY (
+    SELECT pay_rate
+    FROM Employee
+    WHERE emp_no >= 123460
+);
+
+
+
+
+SELECT name, pay_rate
+FROM Employee
+WHERE pay_rate = (
+    SELECT MIN(pay_rate)
+    FROM Employee
+);
+
+
+SELECT DISTINCT E.name, E.pay_rate
+FROM Employee E
+JOIN Duty_allocation D
+ON E.emp_no = D.emp_no;
+
+

@@ -1,0 +1,92 @@
+CREATE DATABASE DutyDB;
+
+USE DutyDB;
+
+
+
+CREATE TABLE Employee (
+    emp_no INT PRIMARY KEY,
+    name VARCHAR(50),
+    skill VARCHAR(50),
+    pay_rate INT
+);
+
+CREATE TABLE Position (
+    posting_no INT PRIMARY KEY,
+    skill VARCHAR(50)
+);
+
+CREATE TABLE Duty_allocation (
+    posting_no INT,
+    emp_no INT,
+    day DATE,
+    shift VARCHAR(10)
+);
+
+
+
+
+
+INSERT INTO Employee VALUES
+(123461, 'XYZ', 'Java', 15000),
+(123462, 'Amit', 'Python', 12000),
+(123463, 'Riya', 'SQL', 18000);
+
+INSERT INTO Position VALUES
+(101, 'Java'),
+(102, 'Python'),
+(103, 'SQL'),
+(104, 'Java');
+
+INSERT INTO Duty_allocation VALUES
+(101, 123461, '1986-04-10', 'Day'),
+(104, 123461, '1986-04-15', 'Night'),
+(102, 123462, '1986-04-12', 'Day'),
+(103, 123463, '1986-05-10', 'Night');
+
+
+
+SELECT * FROM Duty_allocation;
+
+
+
+
+SELECT *
+FROM Duty_allocation
+WHERE emp_no = 123461
+AND MONTH(day) = 4
+AND YEAR(day) = 1986;
+
+
+
+SELECT D.shift
+FROM Employee E, Duty_allocation D
+WHERE E.emp_no = D.emp_no
+AND E.name = 'XYZ';
+
+
+
+SELECT name, pay_rate
+FROM Employee
+WHERE pay_rate >= (
+    SELECT pay_rate
+    FROM Employee
+    WHERE name = 'XYZ'
+);
+
+
+
+
+SELECT P1.posting_no AS P1,
+       P2.posting_no AS P2,
+       P1.skill
+FROM Position P1, Position P2
+WHERE P1.skill = P2.skill
+AND P1.posting_no < P2.posting_no;
+
+
+
+
+SELECT E.emp_no, E.name, P.posting_no
+FROM Employee E, Position P
+WHERE E.skill = P.skill;

@@ -1,0 +1,70 @@
+CREATE DATABASE LibraryManagementSystem;
+
+USE LibraryManagementSystem;
+
+
+CREATE TABLE Publisher (
+    Publisher_ID INT PRIMARY KEY,
+    Publisher_Name VARCHAR(100),
+    City VARCHAR(50)
+);
+
+
+CREATE TABLE Student (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(100),
+    Course VARCHAR(50),
+    Phone VARCHAR(15)
+);
+
+
+
+CREATE TABLE Books (
+    Book_ID INT PRIMARY KEY,
+    Book_Name VARCHAR(100),
+    Author VARCHAR(100),
+    Price DECIMAL(8,2),
+    Publisher_ID INT,
+    
+    FOREIGN KEY (Publisher_ID)
+    REFERENCES Publisher(Publisher_ID)
+);
+
+
+
+INSERT INTO Publisher
+VALUES
+(1, 'Pearson', 'Mumbai'),
+(2, 'McGraw Hill', 'Delhi'),
+(3, 'Oxford', 'Pune');
+
+
+
+INSERT INTO Student
+VALUES
+(101, 'Rahul Patil', 'BCA', '9876543210'),
+(102, 'Sneha Sharma', 'BSc', '9876501234'),
+(103, 'Amit Joshi', 'BTech', '9988776655');
+
+
+INSERT INTO Books
+VALUES
+(201, 'Database System', 'Korth', 550.00, 1),
+(202, 'Python Programming', 'Guido', 450.00, 2),
+(203, 'Operating System', 'Galvin', 600.00, 3);
+
+
+UPDATE Books
+SET Price = 500.00
+WHERE Book_ID = 202;
+
+
+DELETE FROM Student
+WHERE Student_ID = 103;
+
+
+SELECT * FROM Publisher;
+
+SELECT * FROM Student;
+
+SELECT * FROM Books;

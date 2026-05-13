@@ -1,0 +1,53 @@
+CREATE TABLE Account (
+    acc_no NUMBER PRIMARY KEY,
+    cust_name VARCHAR2(50),
+    balance NUMBER,
+    acc_type VARCHAR2(20)
+);
+
+
+
+
+
+INSERT INTO Account VALUES (101, 'Amit', 10000, 'Saving');
+INSERT INTO Account VALUES (102, 'Riya', 20000, 'Current');
+INSERT INTO Account VALUES (103, 'Karan', 15000, 'Saving');
+INSERT INTO Account VALUES (104, 'Neha', 25000, 'Current');
+
+COMMIT;
+
+
+
+
+SELECT * FROM Account;
+
+
+
+
+CREATE OR REPLACE PROCEDURE Update_Interest AS
+BEGIN
+    UPDATE Account
+    SET balance =
+        CASE
+            WHEN acc_type = 'Saving' THEN balance + (balance * 0.08)
+            WHEN acc_type = 'Current' THEN balance + (balance * 0.05)
+        END;
+
+    DBMS_OUTPUT.PUT_LINE('Interest Updated Successfully');
+END;
+/
+
+
+
+
+
+
+BEGIN
+    Update_Interest;
+END;
+/
+
+
+
+
+SELECT * FROM Account;
